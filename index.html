@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Tic Tac Toe Game</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        .btn-outline-primary{
+            width: 110px;
+            height: 110px;
+            font-size: 70px;
+        }
+        .btn-outline-primary {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-outline-primary:hover {
+            transform: scale(1.02);
+        }
+        .msg-container {
+            margin-top: 15px;
+        }
+        .turn-indicator {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<center>
+<br><br>
+<main>
+    <h1 class="display-4">Tic Tac Toe Game</h1>
+    <br>
+
+    <!-- Winner message -->
+    <div class="msg-container hide">
+        <h2 class="msg"></h2>
+    </div>
+
+    <!-- Turn indicator -->
+    <div class="turn-indicator">
+        <h3 id="turnMsg">O's Turn</h3>
+    </div>
+    <br>
+
+    <!-- Game board -->
+    <div class="container">
+        <div class="game">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-primary box" style="border-left: none; border-top: none;"></button>
+                <button type="button" class="btn btn-outline-primary box" style="border-top: none;"></button>
+                <button type="button" class="btn btn-outline-primary box" style="border-top: none; border-right: none;"></button>
+            </div> 
+            <br>
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-primary box" style="border-left: none;"></button>
+                <button type="button" class="btn btn-outline-primary box"></button>
+                <button type="button" class="btn btn-outline-primary box" style="border-right: none;"></button>
+            </div> 
+            <br>
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-primary box" style="border-left: none; border-bottom: none;"></button>
+                <button type="button" class="btn btn-outline-primary box" style="border-bottom: none;"></button>
+                <button type="button" class="btn btn-outline-primary box" style="border-right: none; border-bottom: none;"></button>
+            </div>
+        </div> 
+    </div>
+    <br>
+    <button class="btn btn-primary reset-btn" onclick="reloadPage()">Reset</button>
+    <button class="btn btn-outline-success new-btn" onclick="reloadPage()">New Game</button>
+</main>
+</center>    
+
+<script>
+let boxes = document.querySelectorAll(".box");
+let resetBtn = document.querySelector(".reset-btn");
+let newBtn = document.querySelector(".new-btn");
+let msg = document.querySelector(".msg");
+let msgContainer = document.querySelector(".msg-container");
+let turnMsg = document.querySelector("#turnMsg");
+
+let trunO = true;
+let winPatens = [
+    [0, 1, 2],
+    [0, 3, 6],
+    [0, 4, 8],
+    [1, 4, 7],
+    [2, 5, 8],
+    [2, 4, 6],
+    [3, 4, 5],
+    [6, 7, 8]
+];
+
+// Click event on boxes
+boxes.forEach((box) => {
+    box.addEventListener("click", () => {
+        if (trunO) {
+            box.innerHTML = "O";
+            trunO = false;
+            turnMsg.innerText = "X's Turn";
+        } else {
+            box.innerHTML = "X";
+            trunO = true;
+            turnMsg.innerText = "O's Turn";
+        }
+        box.disabled = true;
+        checkWiner();
+    });
+});
+
+// Disable all boxes
+const disableBoxes = () => {
+    for (let box of boxes) {
+        box.disabled = true;
+    }
+};
+
+// Enable all boxes (Reset game)
+const enableBoxes = () => {
+    for (let box of boxes) {
+        box.innerHTML = "";
+        box.disabled = false;
+    }
+    trunO = true;
+    turnMsg.innerText = "O's Turn";
+    msgContainer.classList.add("hide");
+};
+
+// Show winner
+const showWinner = (winner) => {
+    msg.innerHTML = `Winner is: ${winner}`;
+    msg.style.color = "#28a745";
+    msgContainer.classList.remove("hide");
+    turnMsg.innerText = ""; // جیتنے پر ٹرن ہٹا دو
+    disableBoxes();
+};
+
+// Check for winner
+const checkWiner = () => {
+    for (let pattern of winPatens) {
+        let pos1value = boxes[pattern[0]].innerHTML;
+        let pos2value = boxes[pattern[1]].innerHTML;
+        let pos3value = boxes[pattern[2]].innerHTML;
+        if (pos1value && pos2value && pos3value) {
+            if (pos1value === pos2value && pos2value === pos3value) {
+                showWinner(pos1value);
+            }
+        }
+    }
+};
+
+// Event listeners for buttons
+ function reloadPage() {
+            location.reload(); 
+        }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
